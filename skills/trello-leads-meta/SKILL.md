@@ -5,11 +5,14 @@ description: "Agent Leads Meta → Trello, lancé à la demande d'Ary. Utilise-l
 
 # Agent Leads Meta → Trello
 
-Version 1.3 — 24 novembre 2026.
-Changements : copies jumelles du formulaire du site archivées toutes en un passage, sans limite de 10 ;
-les cartes en position 0 (les plus récentes) sont invisibles aux lectures de colonne et se retrouvent par
-la recherche ; recherche approfondie de chaque carte traitée, surtout si l'e-mail est professionnel, avec le
-commentaire « BtoB validé » quand l'entreprise est confirmée ; commentaires lus avant tout archivage.
+Version 1.4 — 26 novembre 2026.
+Changements v1.4 : correction de la cause du « piège de lecture » de la v1.3. Ce n'est pas la position 0 :
+les lectures de colonne et de tableau retardent de plusieurs heures sur Trello (carte en position 32768,
+créée à 12h04, absente d'une lecture faite à 15h20), alors que la recherche est à jour et accepte les
+filtres `created:day`, `created:week` et `list:"nom"`.
+Version 1.3 (24 novembre 2026) : copies jumelles du formulaire du site archivées toutes en un passage,
+sans limite de 10 ; recherche approfondie de chaque carte traitée, surtout si l'e-mail est professionnel,
+avec le commentaire « BtoB validé » quand l'entreprise est confirmée ; commentaires lus avant tout archivage.
 Version 1.2 (17 novembre 2026) : seuls les nouveaux leads sont traités ; les colonnes « FAQ »,
 « SAV et autres questions techniques » et « Concession » ne sont jamais lues.
 Version 1.1 (4 novembre 2026) : étiquette BORNE BTOB PUBLIC pour le formulaire « Bornes Publiques ».
@@ -83,11 +86,18 @@ Le tableau est lu **colonne par colonne** (`trelloReadCard` « list_by_list », 
 les colonnes **sauf** « FAQ », « SAV et autres questions techniques » et « Concession ». Une lecture
 du tableau entier peut être faite si le résultat est enregistré dans un fichier, sans lire ces colonnes.
 
-**Piège connu (24 novembre 2026) : les cartes en position 0 n'apparaissent dans aucune lecture de
-colonne ni de tableau.** Ce sont les plus récentes, posées tout en haut d'une colonne par
-l'automatisation du site. Vérifier donc chaque lead absent par la **recherche** (`trelloSearch`
-« search_cards », requête = son e-mail), qui les retrouve, avant de conclure qu'il est nouveau. Pour un
-nettoyage de doublons, chercher aussi par la recherche les cartes des dernières 48 heures.
+**Piège connu (constaté le 24 et le 26 novembre 2026) : les lectures de colonne et de tableau ont du
+retard sur Trello, de plusieurs heures.** Les cartes créées récemment n'y figurent pas encore (Marc Marc,
+créé à 12h04, absent d'une lecture de 15h20 ; Thomas Dubern, créé à 11h22, absent le même jour). La
+**recherche** (`trelloSearch` « search_cards ») est à jour. Elle accepte des filtres :
+- `created:day` (dernières 24 heures) ou `created:week` ;
+- `list:"nom exact de la colonne"`, par exemple
+  `created:day list:"A contacter (Leads ADS MÊTA)"` et
+  `created:day list:"A CONTACER (leads direct site internet)"` ;
+- ou simplement l'e-mail du lead.
+Avant de conclure qu'un lead est nouveau, le chercher donc par son e-mail avec la recherche. Pour un
+nettoyage de doublons, relancer les deux recherches `created:day` (puis `created:week`) en plus de la
+lecture du tableau, car elle ne montre pas les cartes des dernières heures.
 
 Pour chaque carte, extraire les e-mails et les téléphones du titre et de la description, même collés à
 du texte (« …@finandom.re0693118978La Réunion ») :
@@ -107,12 +117,12 @@ traités dans la suite.
 
 ### 4. Doublons (à la demande d'Ary)
 
-**Cause connue.** Chaque lead du formulaire du site produit **deux cartes à 0,3 seconde d'écart**, créées
-par le compte d'Ary : une carte complète dans « A CONTACER (leads direct site internet) » (description
-« Objectif : … Page de saisie : … Source : formulaire /devis ») et une **copie collée** (nom, texte, e-mail,
-téléphone et territoire sans séparateur, sans la ligne « Source : publicité Meta ») dans « A contacter
-(Leads ADS MÊTA) ». L'automatisation qui crée cette copie n'est pas pilotée par l'agent : tant qu'elle
-tourne, les copies reviennent.
+**Cause connue.** Chaque lead du formulaire du site produit **deux cartes à moins d'une minute d'écart**
+(0,3 seconde, ou 43 secondes pour un lead « ebook »), créées par le compte d'Ary : une carte complète dans
+« A CONTACER (leads direct site internet) » (description « Objectif : … Page de saisie : … Source :
+formulaire /devis ») et une **copie collée** (nom, texte, e-mail, téléphone et territoire sans séparateur,
+sans la ligne « Source : publicité Meta ») dans « A contacter (Leads ADS MÊTA) ». L'automatisation qui
+crée cette copie n'est pas pilotée par l'agent : tant qu'elle tourne, les copies reviennent.
 
 **Copies jumelles.** Une carte de « A contacter (Leads ADS MÊTA) » est une copie jumelle si une autre carte
 ouverte hors de cette colonne (en priorité « A CONTACER (leads direct site internet) ») a le même e-mail ou
