@@ -1,0 +1,46 @@
+---
+name: reporting-btoc-trello
+description: Produit le rapport d'activité d'un commercial (Medy, Cyril, Bastien, Simon) sur le tableau Trello « LEADS BtC EZD - EZS » : réactivité, avancement, stock non traité, comparatif équipe.
+---
+
+# Reporting BtC Trello
+
+Rapport d'activité par commercial sur le tableau Trello « LEADS BtC EZD - EZS » (https://trello.com/b/zu4iUgeM/leads-btc-ezd-ezs). Livrable : un Claude Doc, un chapitre par personne, synthèse comparative en tête. Réponds en français, ton factuel, sans jugement de personne : on mesure l'usage du tableau, pas la performance commerciale.
+
+## Avant de lancer : poser les questions (AskUserQuestion, max 4 par appel)
+
+1. Personnes et territoires (par défaut : Medy = Martinique ; Cyril et Bastien = Guadeloupe + Guyane ; Simon = La Réunion).
+2. Colonnes. Défaut : les 6 communes = Formulaire devis (« A CONTACER (leads direct site internet) »), Meta (« A contacter (Leads ADS MÊTA) »), 1er contact, Documents envoyés, Documents reçus, Devis envoyé. Colonnes perso : « Pour Cyril » (Cyril), « B2B Simon (1er contact) » (Simon).
+3. Rattachement : par interactions de la personne (défaut), par territoire seul, ou par membre de carte.
+4. Période (défaut : du 4 au 27 nov. 2026 pour comparer à périmètre égal) et format (1 doc, 1 chapitre par personne).
+
+Si deux personnes ont le même territoire, faire deux rapports + un comparatif (recouvrement : cartes touchées par les deux, par aucun).
+
+## Méthode de calcul
+
+- Définition d'interaction : TOUTE action de la personne sur la carte (commentaire, déplacement, ajout/retrait de membre, échéance, checklist, pièce jointe). Ne jamais se limiter aux ajouts de membre (erreur déjà commise : 97 % de cartes non touchées au lieu de 80 %).
+- Source des interactions : activité du tableau (trelloReadBoard `list_activity`, 100 événements par page, pagination par `cursor`). Si la pagination échoue (404 « Attachment not found » sur une pièce jointe supprimée), relancer avec un filtre `type` excluant ADD_ATTACHMENT et le signaler : les interactions limitées à une pièce jointe peuvent manquer.
+- Date de création d'une carte = 8 premiers caractères hexadécimaux de son ObjectId (secondes Unix). Les événements createCard sont attribués au compte d'Ary (automatisations, imports) : ne pas les compter comme interactions.
+- Nouvelle carte = créée depuis le début de période. Délai = première interaction de la personne − création.
+- Territoire = étiquettes de carte MARTINIQUE, GUADELOUPE, GUYANE, REUNION. Cartes sans étiquette = non rattachées (les signaler).
+- Stock sans interaction = cartes des colonnes Formulaire devis et Meta jamais touchées par la personne ; donner la part créée il y a plus de 7, 14 et 30 jours. Cartes sans activité depuis 7 jours ou plus dans Documents envoyés et Devis envoyé = relances possibles.
+- Mouvements de colonne : compter les updateCard avec listBefore et listAfter (ne pas compter tous les updateCard comme des déplacements).
+- Lecture à partir des cartes complètes (trelloReadCard `list_by_board`), sorties volumineuses à enregistrer dans des fichiers et à analyser avec `python3 -I`.
+
+## Contenu du doc
+
+1. Synthèse comparative : tableau Personne | Cartes suivies | Nouvelles | Touchées | Délai médian | Touchées en moins de 24 h | Stock sans interaction | dont plus de 7 jours, puis 3 constats.
+2. Périmètre et méthode (tableau des choix + limites).
+3. Un chapitre par personne : phrase de tête avec le chiffre clé, tableau par colonne, mouvements de colonne, jours d'activité, stock.
+4. Points à clarifier (cases à cocher) et 3 indicateurs hebdomadaires : part des nouvelles cartes touchées en moins de 24 h ; cartes d'entrée sans interaction depuis plus de 7 jours ; cartes à relancer en Documents envoyés et Devis envoyé.
+
+Créer le doc d'abord (titre, ligne de date, une section en attente par chapitre), l'ouvrir, puis remplir une section par appel.
+
+## Pièges à signaler dans les limites
+
+- Les cartes Meta sont souvent créées par lots d'import : la date de création est celle de l'import, pas du lead.
+- Absence d'une personne sur une semaine (Medy : semaine du 23/11) : biaise les cartes créées alors.
+- Calculer par territoire et non sur tout le tableau : le rapport Medy tous territoires donnait 14 %, contre 49 % sur la seule Martinique.
+- Les déplacements vers une colonne de tri (B2B Simon) gonflent le taux de cartes touchées : donner aussi le taux hors colonne perso.
+- Un contact hors Trello (téléphone, WhatsApp, CRM) n'apparaît pas.
+- Vérifier les totaux (somme des colonnes, somme des mouvements) avant d'écrire : deux chiffres ont déjà dû être corrigés.
