@@ -62,6 +62,7 @@ SURAYA (holding, Ary = COO ; émet les devis)
 
 (date · décision · pourquoi · statut)
 
+- 20/12/2026 · Projet IA (aujourd'hui Françoise, avec Séverin) : 1 jour par semaine pendant encore 12 mois, jusqu'en décembre 2027 · Le test limité à décembre 2026 est prolongé ; les 80 % restants de mon temps restent à Suraya · Validé
 - 09/11/2026 · Suraya / ECO CARIB : KoM Reborn avec Frantz et Denell Florius ; j'applique le programme Reborn (vente et marketing numérique) à ECO CARIB (Sainte-Lucie) ; visite sur place les 19-20 nov. · Frantz y est majoritaire, l'entreprise trouve des leads mais ne les suit pas · Validé (détail : suraya/MEMOIRE_SURAYA.md §8)
 - 27/09/2026 · Une seule mémoire : ce fichier réunit la mémoire du copilote et celle de COO AI.Ry · Les projets Claude ne partagent pas leur contexte, deux mémoires divergeaient · Validé
 - 27/09/2026 · Branche main créée sur GitHub : c'est elle que chaque session lit et met à jour · Éviter une mémoire éparpillée sur plusieurs branches · Fait (main à mettre en branche par défaut dans GitHub)
@@ -77,7 +78,7 @@ SURAYA (holding, Ary = COO ; émet les devis)
 - 27/09/2026 · Création d'un projet Claude dédié « Suraya » ; COO AI.Ry reste le copilote général ; objectifs chiffrés gardés en résumé · — · Validé (mémoire unifiée depuis, voir plus haut)
 - 27/09/2026 · Structure de travail en deux niveaux : carte globale, puis grille détail par sous-projet, un seul sous-projet à la fois après validation marché · — · Validé
 - 27/09/2026 · Le reporting d'équipe garde les 4 infos du premier bot : nouveaux contacts, devis envoyés, devis signés, questions · Déjà en place, simple à remplir pour l'équipe · Validé
-- 27/09/2026 · Le consulting IA reste au stade test, avec un temps limité, jusqu'en décembre 2026 · Ne pas me disperser : l'urgence, c'est le chiffre d'affaires de Suraya · Validé
+- 27/09/2026 · Le consulting IA reste au stade test, avec un temps limité, jusqu'en décembre 2026 · Ne pas me disperser : l'urgence, c'est le chiffre d'affaires de Suraya · Remplacé par la décision du 20/12/2026
 - 27/09/2026 · Nouvel ordre de mise en place : 1 socle et copilote, 2 reporting d'équipe, 3 prospection B2B (le contenu Meta en fait partie), 4 advisor et CTO · Créer du chiffre d'affaires avant décembre 2026 · Validé
 - 27/09/2026 · À faire plus tard : un compte rendu très bref de tout ce qu'on construit, avec des schémas conceptuels, réutilisable en formation · Je comprends mieux par schéma, et je pourrai en faire une formation · À faire
 - 27/09/2026 · Partir sur un socle unique (ce projet Claude) et brancher les modules un par un, plutôt que d'empiler des outils · Aucun outil actuel ne me connaît ni ne relie mes chiffres à mes décisions · À confirmer à la première séance
@@ -94,7 +95,7 @@ SURAYA (holding, Ary = COO ; émet les devis)
 (projet · stade : idée / test / en vente · business model · prochain pas)
 
 - Suraya (holding ; EZdrive et EZ Solar sont deux filiales au même niveau ; focus sur EZdrive) · en vente · business model à préciser (ce qu'on vend, à qui, à quel prix) · créer vite du chiffre d'affaires avant décembre 2026 pour sauver la boîte et asseoir ma légitimité (80 % de mon temps)
-- Projet IA, nom à définir (A : ordinateurs IA en local ; B : démocratisation de l'IA, consulting pour implémenter l'IA, faire des économies, gagner en productivité) · test · business model à définir · définir l'offre et trouver un premier client test
+- Projet IA, nom à définir (A : ordinateurs IA en local ; B : démocratisation de l'IA, consulting pour implémenter l'IA, faire des économies, gagner en productivité) · test, 1 jour par semaine pendant 12 mois (jusqu'en décembre 2027) · business model à définir · définir l'offre et trouver un premier client test
 
 ## Mon équipe
 
@@ -110,7 +111,6 @@ SURAYA (holding, Ary = COO ; émet les devis)
 - Mardi 29/09/2026 : les 12 incohérences de la section 7 de MEMOIRE_SURAYA.md (coûts d'import, différentiel à perte, mentions légales, script D1, seuil LLD, prix 385 €, CRM vs Sheets, nombre de leads, objectifs, cible B2C vs B2B, allégations, Energi Peyi).
 - Contradictions relevées à la fusion des deux mémoires, à trancher :
   - Qui émet les devis : la carte dit Suraya, mais les estimations EZdrive sont émises par EZDRIVE SAS (SIRET 893 737 692).
-  - Projet IA : « test à temps limité jusqu'en décembre 2026 », mais objectif de 4 000 € par mois.
   - Cible du Projet IA : managers et dirigeants (première mémoire) ou TPE/PME (COO AI.Ry) ?
   - « Chiffre généré » Suraya (10 000 € par mois) : chiffre d'affaires signé, encaissé, ou marge ?
   - MEMOIRE_SURAYA.md reste dans le projet Claude « Suraya » : le rapatrier ici ou dans le repo pour garder une seule mémoire.
